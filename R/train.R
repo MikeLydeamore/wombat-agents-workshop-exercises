@@ -18,7 +18,7 @@ fit_baseline <- function(features) {
   features |>
     filter(split == "train") |>
     mutate(location_id = factor(location_id)) |>
-    lm(pedestriancount ~ dow + month + location_id, data = _)
+    lm(pedestriancount ~ is_weekend + month + location_id, data = _)
 }
 
 #' Mean absolute percentage error
