@@ -43,6 +43,6 @@ ggplot(recent, aes(x = sensing_date)) +
 
 ## Notes for stakeholders
 
-- Counts are raw sensor totals; known sensor outages appear as near-zero days.
+- Counts are raw sensor totals; sensor dropouts appear as near-zero days.
 - Forecasts referenced in the covering email are produced by
   `make model` and stored in `data/processed/metrics.json`.
