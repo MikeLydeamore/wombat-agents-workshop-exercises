@@ -30,6 +30,19 @@ add_public_holidays <- function(dates) {
   tibble::tibble(is_public_holiday = dates %in% holidays)
 }
 
+
+#' Victorian public holiday indicator (approximate, fixed-date only)
+add_public_holidays <- function(dates) {
+  years <- unique(year(dates))
+  holidays <- as.Date(c(
+    sprintf("%s-01-01", years),   # New Year's Day
+    sprintf("%s-12-25", years),   # Christmas Day
+    sprintf("%s-12-26", years),   # Boxing Day
+    sprintf("%s-04-25", years)    # Anzac Day
+  ))
+  tibble::tibble(is_public_holiday = dates %in% holidays)
+}
+
 #' Month seasonality
 month_features <- function(dates) {
   tibble::tibble(dates = dates) |>
