@@ -30,6 +30,14 @@ add_public_holidays <- function(dates) {
   tibble::tibble(is_public_holiday = dates %in% holidays)
 }
 
+
+#' Strict sensor date parser; rejects nonsense instead of NA-ing it
+parse_sensor_date <- function(x) {
+  parsed <- as.Date(x, format = "%Y-%m-%d", optional = FALSE)
+  stopifnot(!anyNA(parsed))
+  parsed
+}
+
 #' Month seasonality
 month_features <- function(dates) {
   tibble::tibble(dates = dates) |>
@@ -48,7 +56,7 @@ prepare_features <- function(daily, train_period = "2026-05-31") {
                   names(daily)))
 
   daily |>
-    mutate(sensing_date = as.Date(sensing_date)) |>
+    mutate(sensing_date = parse_sensor_date(sensing_date)) |>
     bind_cols(day_type_features(daily$sensing_date),
               month_features(daily$sensing_date)) |>
     mutate(split = if_else(sensing_date <= as.Date(train_period),
