@@ -10,8 +10,10 @@ output:
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(echo = FALSE, message = FALSE)
-library(tidyverse)
-source("../R/features.R")
+library(dplyr)
+library(ggplot2)
+library(readr)
+source("../R/features.R", local = TRUE)
 ```
 
 ```{r data}
@@ -44,5 +46,5 @@ ggplot(recent, aes(x = sensing_date)) +
 ## Notes for stakeholders
 
 - Counts are raw sensor totals; sensor dropouts appear as near-zero days.
-- Forecasts referenced in the covering email are produced by
-  `make model` and stored in `data/processed/metrics.json`.
+- Model evaluation is run by `run_pipeline.R`; its metrics are stored in
+  `data/processed/metrics.json`. These metrics are not future forecasts.
